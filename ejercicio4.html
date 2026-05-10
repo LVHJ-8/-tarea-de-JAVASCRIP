@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Edad</title>
+    <link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+    <div class="container">
+        <h2>4 Evaluar Edad</h2>
+        <input type="number" id="edad" placeholder="Ej: 20">
+        <button onclick="evaluar()">Ejecutar</button>
+        
+        <div id="resultado">Resultado: </div>
+        <button class="btn-borrar" onclick="borrar()">Borrar</button>
+        <a href="index.html">⬅ Volver al menú</a>
+    </div>
+
+    <script>
+        function evaluar() {
+            const edad = parseInt(document.getElementById('edad').value);
+            const mensaje = (edad >= 18) ? "Eres mayor de edad" : "Eres menor de edad";
+            document.getElementById('resultado').innerText = mensaje;
+        }
+        function borrar() {
+            document.getElementById('edad').value = "";
+            document.getElementById('resultado').innerText = "Resultado: ";
+        }
+    </script>
+</body>
+</html>

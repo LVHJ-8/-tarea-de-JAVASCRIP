@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Suma</title>
+    <link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+    <div class="container">
+        <h2>1 Sumar dos números</h2>
+        <input type="number" id="num1" placeholder="Número 1">
+        <input type="number" id="num2" placeholder="Número 2">
+        <button onclick="ejecutar()">Ejecutar</button>
+        
+        <div id="resultado">Resultado: </div>
+        <button class="btn-borrar" onclick="borrar()">Borrar</button>
+        <a href="index.html">⬅ Volver al menú</a>
+    </div>
+
+    <script>
+        function ejecutar() {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            if (!isNaN(n1) && !isNaN(n2)) {
+                const suma = n1 + n2;
+                document.getElementById('resultado').innerText = "La suma es: " + suma;
+            } else {
+                alert("Por favor ingresa ambos números");
+            }
+        }
+        function borrar() {
+            document.getElementById('num1').value = "";
+            document.getElementById('num2').value = "";
+            document.getElementById('resultado').innerText = "Resultado: ";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Par/Impar</title>
+    <link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+    <div class="container">
+        <h2>2 Evaluar Par o Impar</h2>
+        <input type="number" id="num" placeholder="Ej: 12">
+        <button onclick="verificar()">Ejecutar</button>
+        
+        <div id="resultado">Resultado: </div>
+        <button class="btn-borrar" onclick="borrar()">Borrar</button>
+        <a href="index.html">⬅ Volver al menú</a>
+    </div>
+
+    <script>
+        function verificar() {
+            const n = parseInt(document.getElementById('num').value);
+            if (!isNaN(n)) {
+                const tipo = (n % 2 === 0) ? "es Par" : "es Impar";
+                document.getElementById('resultado').innerText = `El número ${n} ${tipo}`;
+            }
+        }
+        function borrar() {
+            document.getElementById('num').value = "";
+            document.getElementById('resultado').innerText = "Resultado: ";
+        }
+    </script>
+</body>
+</html>

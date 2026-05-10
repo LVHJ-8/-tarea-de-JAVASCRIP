@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Promedio</title>
+    <link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+    <div class="container">
+        <h2>3 Calcular Promedio</h2>
+        <input type="number" id="n1" placeholder="Nota 1" style="width: 25%;">
+        <input type="number" id="n2" placeholder="Nota 2" style="width: 25%;">
+        <input type="number" id="n3" placeholder="Nota 3" style="width: 25%;">
+        <button onclick="promedio()">Ejecutar</button>
+        
+        <div id="resultado">Resultado: </div>
+        <button class="btn-borrar" onclick="borrar()">Borrar</button>
+        <a href="index.html">⬅ Volver al menú</a>
+    </div>
+
+    <script>
+        function promedio() {
+            const v1 = parseFloat(document.getElementById('n1').value);
+            const v2 = parseFloat(document.getElementById('n2').value);
+            const v3 = parseFloat(document.getElementById('n3').value);
+            const promedio = (v1 + v2 + v3) / 3;
+            document.getElementById('resultado').innerText = "El promedio es: " + promedio.toFixed(2);
+        }
+        function borrar() {
+            document.getElementById('n1').value = "";
+            document.getElementById('n2').value = "";
+            document.getElementById('n3').value = "";
+            document.getElementById('resultado').innerText = "Resultado: ";
+        }
+    </script>
+</body>
+</html>
